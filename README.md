@@ -15,6 +15,7 @@
     <img src="https://img.shields.io/badge/LLM-llama3.2%3A3b_(Ollama)-111111?style=flat-square" alt="LLM: llama3.2:3b via Ollama" />
     <img src="https://img.shields.io/badge/Speech-Whisper_%2B_Kokoro-005EB8?style=flat-square" alt="Speech: Whisper + Kokoro" />
     <img src="https://img.shields.io/badge/Content-NHS_OGL_v3.0-005EB8?style=flat-square" alt="Content: NHS OGL v3.0" />
+    <img src="https://img.shields.io/badge/Code-MIT-blue?style=flat-square" alt="Code: MIT" />
   </p>
 
   <p>
@@ -30,6 +31,10 @@
 
 > [!IMPORTANT]
 > **Medical Disclaimer:** MedMate is not medical advice. It answers only from the leaflets in `data/leaflets/`, refers people to a pharmacist, and replies with the **999** message when a question describes an emergency.
+
+## Why
+
+Medicine leaflets are long, in small print, and written for the label, not for the person taking the tablets. General chatbots answer anyway, and they invent doses. MedMate answers only from 12 NHS leaflets, shows the passage it used, checks every number against that passage, sends emergencies straight to 999, and keeps every question on your own laptop: no cloud model, no account, no internet after setup.
 
 ---
 
@@ -282,5 +287,7 @@ medmate/
 ---
 
 ## Content and Licence
+
+The code is released under the [MIT licence](LICENSE).
 
 The medicine leaflets are NHS website pages licensed under the **[Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)**, collected on **2026-11-15**. In accordance with NHS content reuse terms, leaflets should be refreshed at least every **7 days**—re-collect them if more than 7 days have passed.
