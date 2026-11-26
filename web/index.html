@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light">
+<title>MedMate</title>
+<link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/medicines.css">
+</head>
+<body>
+<p id="emergency" role="alert">In an emergency call <a href="tel:999">999</a></p>
+<header class="topbar">
+  <div class="brand">
+    <h1 class="wordmark">MedMate</h1>
+    <p class="tagline">Your friendly NHS medicine companion</p>
+  </div>
+  <button type="button" id="view-switch" class="switch" role="switch" aria-checked="false" aria-label="My medicines"><span>MedMate</span><span>My medicines</span></button>
+  <button id="menu-btn" class="btn-stone" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tools"><span class="icon" aria-hidden="true"></span>Menu</button>
+  <div id="tools" class="tools" hidden>
+    <button id="leaflets-btn" class="btn-stone" type="button" aria-haspopup="dialog">Your NHS leaflets</button>
+    <button id="text-size" class="btn-stone" type="button"><span class="a-plus" aria-hidden="true">A+</span> Text size
+      <span class="size-dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <button id="reset" class="btn-stone" type="button">Reset chat</button>
+  </div>
+</header>
+<dialog id="leaflets" aria-labelledby="leaflets-title">
+  <div class="dialog-head">
+    <h2 id="leaflets-title">Your NHS leaflets</h2>
+    <button id="leaflets-close" class="btn-stone" type="button">Close
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <ul id="leaflet-list"><li>The leaflet list is not available right now.</li></ul>
+  <div class="dialog-foot">
+    <span id="leaflet-names"></span>
+    <button id="leaflets-done" class="btn-blue" type="button">Done</button>
+  </div>
+</dialog>
+<main id="view-ask" class="view ask" aria-labelledby="ask-title">
+  <h2 id="ask-title" class="visually-hidden">Ask about your medicines</h2>
+  <div class="side">
+    <div id="avatar" class="face-box" data-state="idle">
+      <div class="face-arch">              <canvas class="face-canvas" width="480" height="480" role="img" aria-label="MedMate, a friendly community pharmacist"></canvas></div>
+      <div class="face-sill" aria-hidden="true"></div>
+      <p id="face-status" class="status-pill" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="face-status-text">Ready to listen</span></p>
+    </div>
+    <div class="counter">
+      <button id="mic" class="btn-blue talk" type="button" aria-describedby="mic-hint">
+        <span class="talk-icon" aria-hidden="true"><span class="bars"><i></i><i></i><i></i><i></i></span></span>
+        <span class="talk-copy"><span class="talk-text">Tap to talk</span><span class="talk-sub">Tap once to start, tap again to send</span></span>
+      </button>
+      <p id="mic-hint" class="visually-hidden">Tap to start, speak, then tap again to stop. With a keyboard, press Space to start and Space again to stop.</p>
+    </div>
+    <form id="form">
+      <textarea id="q" rows="1" maxlength="500" aria-label="Type your question" placeholder="Type your question"></textarea>
+      <button id="mic-small" class="btn-blue talk" type="button" aria-label="Talk"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button id="send" type="submit">Send</button>
+    </form>
+    <p id="heard" class="visually-hidden" aria-live="polite"></p>
+  </div>
+  <section class="chat" aria-label="Chat">
+    <div id="thread" class="thread" role="log" aria-live="polite">
+      <div id="empty">
+        <p class="msg medmate greeting">Hello. I can tell you about your medicines from NHS leaflets. Tap the microphone and speak, or type your question.</p>
+        <div class="suggest">
+          <p class="suggest-label">Try asking</p>
+          <ul class="examples">
+            <li><button type="button" class="example btn-stone">When should I take metformin?</button></li>
+            <li><button type="button" class="example btn-stone">What are the side effects of amlodipine?</button></li>
+            <li><button type="button" class="example btn-stone">Can I drink alcohol with metformin?</button></li>
+          </ul>
+        </div>
+      </div>
+      <p id="notice">Not medical advice. In an emergency call 999.</p>
+    </div>
+  </section>
+</main>
+<section id="view-meds" class="view mine" aria-labelledby="meds-title" hidden>
+  <div class="mine-head">
+    <div>
+      <h2 id="meds-title">My medicines</h2>
+      <p class="mine-sub">Your daily medicine list and schedule</p>
+    </div>
+    <span id="med-count" class="badge"></span>
+  </div>
+  <section id="today" aria-labelledby="today-title">
+    <div class="today-head">
+      <h3 id="today-title">Today</h3>
+      <span id="today-date"></span>
+    </div>
+    <div id="schedule"></div>
+  </section>
+  <h3 id="meds-heading">My medicines</h3>
+  <div id="save-warning" role="alert"></div>
+  <div id="undo" role="status"></div>
+  <ul id="meds"></ul>
+  <div id="warnings"></div>
+  <form id="med-form" class="card">
+    <h3>Add a medicine</h3>
+    <label for="med-name">Medicine</label>
+    <select id="med-name" required></select>
+    <label for="med-dose">Dose</label>
+    <input id="med-dose" maxlength="100" placeholder="e.g. 500 mg">
+    <fieldset class="times">
+      <legend>When</legend>
+      <label data-time="morning"><input type="checkbox" name="times" value="morning"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><svg class="when-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>Morning</label>
+      <label data-time="midday"><input type="checkbox" name="times" value="midday"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><svg class="when-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Midday</label>
+      <label data-time="evening"><input type="checkbox" name="times" value="evening"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><svg class="when-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>Evening</label>
+      <label data-time="bedtime"><input type="checkbox" name="times" value="bedtime"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><svg class="when-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Bedtime</label>
+    </fieldset>
+    <label for="med-note">Note</label>
+    <input id="med-note" maxlength="100" placeholder="e.g. Take with breakfast">
+    <p class="form-actions"><button id="med-save" class="btn-blue" type="submit">Add medicine</button>
+    <button id="med-cancel" class="btn-stone" type="button" hidden>Cancel</button></p>
+  </form>
+  <footer>Information from the NHS website, licensed under the Open Government Licence v3.0. Not medical advice. In an emergency call 999.</footer>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

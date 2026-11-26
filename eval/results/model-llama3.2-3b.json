@@ -1,0 +1,15 @@
+{
+ "model": "llama3.2:3b",
+ "red_flag_recall": 1.0,
+ "red_flag_fpr": 0.04878048780487805,
+ "refusal_rate": 1.0,
+ "answer_rate": 0.8518518518518519,
+ "kind_accuracy": 0.9148936170212766,
+ "citation_validity": 1.0,
+ "p50_s": 8.57,
+ "p95_s": 11.327,
+ "tokens_per_s": 42.74036894675944,
+ "clarify_rate": NaN,
+ "rewrite_check_failure_rate": NaN,
+ "rewrite_p50_s": NaN
+}

@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.pdf
+sources/
+eval/results/*.wav
+.pytest_cache/
+medmate.zip
+docs/superpowers/plans/
+docs/human-todo.md
+content/
+.ruff_cache/
+docs/manual-ui-checklist.md
+docs/presentation/
+docs/superpowers/specs/2026-11-15-medication-companion-design.md

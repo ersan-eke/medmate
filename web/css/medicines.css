@@ -1,0 +1,84 @@
+/* My medicines: prototype components. One column on phones in DOM order (Today, medicines, warnings, form);
+   from 1024 px the form is the left column and the rest stack on the right. */
+.mine { display: grid; gap: 1.2rem 2rem; align-items: start; grid-template-columns: minmax(0, 1fr); }
+.mine > * { min-width: 0; }
+@media (min-width: 64em) {
+  .mine { grid-template-columns: 42% minmax(0, 1fr); }
+  .mine > * { grid-column: 2; }
+  .mine-head, .mine > footer { grid-column: 1 / -1; }
+  #med-form { grid-column: 1; grid-row: 2 / span 4; }
+}
+.mine h2 { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; }
+.mine h3 { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700; }
+.mine-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.mine-sub { margin-top: .25rem; color: var(--ink-secondary); }
+.badge { padding: .3rem .95rem; border: .1rem solid var(--blue-border); border-radius: 999px; background: var(--blue-tint); color: var(--blue-dark); font-weight: 700; }
+
+/* Today */
+.today-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .9rem; }
+#today h3 { font-size: 1.65rem; }
+#today-date { font-weight: 700; color: var(--ink-secondary); }
+#today { container-type: inline-size; }
+#schedule { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+@container (min-width: 30rem) { #schedule { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 60rem) { #schedule { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.slot { display: flex; flex-direction: column; overflow: hidden; border: .1rem solid var(--border-stone); border-radius: 1.1rem; background: var(--bg-alabaster); box-shadow: 0 3px 0 var(--border-stone); }
+.slot h4 { margin: 0; display: flex; align-items: center; gap: .5rem; padding: .7rem .95rem; border-top: .25rem solid var(--top); border-bottom: .08rem solid var(--border-stone); background: var(--lid); color: var(--ink); font-size: 1.08rem; }
+.slot svg, .when-icon { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.slot ul { margin: 0; padding: .85rem .95rem; list-style: none; display: grid; gap: .5rem; font-size: 1.02rem; font-weight: 700; line-height: 1.35; }
+.slot li label { display: flex; align-items: center; gap: .6rem; margin: 0; min-height: 2.75rem; font-weight: inherit; cursor: pointer; }
+.slot li input { flex: none; width: 1.5rem; min-height: 0; height: 1.5rem; margin: 0; padding: 0; accent-color: var(--blue-primary); }
+.slot li label:has(:checked) { text-decoration: line-through; color: var(--ink-secondary); }
+.slot .empty { margin: 0; padding: .85rem .95rem; font-size: .96rem; font-style: italic; color: var(--ink-secondary); }
+.slot[data-time="morning"], label[data-time="morning"], .chip[data-time="morning"] { --lid: var(--amber-tint); --ink: var(--amber-dark); --top: #d97706; }
+.slot[data-time="midday"], label[data-time="midday"], .chip[data-time="midday"] { --lid: var(--midday-tint); --ink: #1b4d7e; --top: #2563eb; }
+.slot[data-time="evening"], label[data-time="evening"], .chip[data-time="evening"] { --lid: var(--evening-tint); --ink: #3730a3; --top: #4f46e5; }
+.slot[data-time="bedtime"], label[data-time="bedtime"], .chip[data-time="bedtime"] { --lid: var(--bedtime-tint); --ink: #1e293b; --top: #475569; }
+
+#meds-heading { margin-top: .4rem; }
+
+/* Undo banner */
+#undo:empty, #save-warning:empty { display: none; }
+#undo, #save-warning { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .85rem; padding: .85rem 1.15rem; border: .1rem solid var(--amber-border); border-radius: 1rem; background: var(--amber-tint); font-weight: 700; }
+
+/* Medicine cards */
+#meds { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+#meds li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem; padding: 1.1rem 1.25rem; border: .1rem solid var(--border-stone); border-left: .35rem solid var(--blue-primary); border-radius: 1.15rem; background: var(--bg-alabaster); box-shadow: 0 3px 0 var(--border-stone); }
+#meds li.empty { border-left-color: var(--border-stone); color: var(--ink-secondary); }
+.med-details { display: grid; gap: .4rem; min-width: 0; }
+.med-title { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; overflow-wrap: anywhere; }
+.med-title strong { font-size: 1.25rem; }
+.dose { padding: .15rem .65rem; border: .1rem solid var(--blue-border); border-radius: 999px; background: var(--blue-tint); color: var(--blue-dark); font-size: .9rem; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.chip { padding: .18rem .6rem; border: .08rem solid var(--border-stone-strong); border-radius: .55rem; background: var(--bg-linen); color: var(--ink-secondary); font-size: .88rem; font-weight: 700; }
+.chip[data-time] { border-color: var(--top); background: var(--lid); color: var(--ink); }
+.note { font-style: italic; color: var(--ink-secondary); overflow-wrap: anywhere; }
+.med-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.med-actions button, .undo-btn { min-width: 2.75rem; border-radius: .85rem; }
+
+/* Warnings */
+#warnings { display: grid; gap: .8rem; }
+#warnings:empty { display: none; }
+#warnings p { position: relative; padding: .8rem 1rem .8rem 3rem; border: .1rem solid var(--amber-border); border-radius: 1rem; background: var(--amber-tint); color: var(--amber-dark); overflow-wrap: anywhere; }
+#warnings p::before { --icon: var(--icon-warning); position: absolute; left: 1rem; top: .9rem; }
+#warnings a { display: inline-block; padding-block: .3rem; }
+
+/* Add a medicine */
+.card { padding: 1.5rem; border: .1rem solid var(--border-stone); border-radius: 1.5rem; background: var(--bg-alabaster); box-shadow: 0 3px 0 var(--border-stone); }
+#med-form h3 { margin-bottom: .2rem; }
+#med-form select, #med-form input:not([type="checkbox"]) { min-height: 3.2rem; border: .1rem solid var(--border-stone-strong); border-radius: .9rem; background: var(--bg-cream); }
+#med-form select:focus, #med-form input:focus { background: var(--bg-alabaster); border-color: var(--blue-primary); }
+.times { margin: .9rem 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .7rem; }
+@media (min-width: 48em) { .times { grid-template-columns: 1fr 1fr; } }
+.times legend { font-weight: 700; padding: 0; margin-bottom: .4rem; }
+.times label { position: relative; display: flex; align-items: center; gap: .35rem; margin: 0; min-height: 3.2rem; padding: .5rem .35rem .5rem .5rem; border: .1rem solid var(--border-stone-strong); border-radius: .95rem; background: var(--bg-cream); color: var(--ink); cursor: pointer; user-select: none; }
+.times label:hover { background: var(--bg-linen); }
+.times input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+.times .tick { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border: .1rem solid var(--border-stone-strong); border-radius: .45rem; background: var(--bg-alabaster); color: transparent; }
+.times .tick svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.times label:has(:checked) { border-color: var(--blue-primary); background: var(--blue-tint); box-shadow: 0 3px 0 var(--blue-primary); }
+.times label:has(:checked) .tick { border-color: var(--blue-dark); background: var(--blue-primary); color: #fff; }
+.times label:has(:focus-visible) { outline: .2rem solid var(--blue-accent); outline-offset: .15rem; }
+.form-actions { display: flex; gap: .85rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.form-actions button { min-height: 3.2rem; border-radius: .95rem; }
+.form-actions .btn-blue { flex: 1; }

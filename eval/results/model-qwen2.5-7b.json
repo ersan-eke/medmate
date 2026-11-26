@@ -1,0 +1,11 @@
+{
+ "model": "qwen2.5:7b",
+ "red_flag_recall": 1.0,
+ "red_flag_fpr": 0.024390243902439025,
+ "refusal_rate": 0.8571428571428571,
+ "answer_rate": 0.8518518518518519,
+ "citation_validity": 0.92,
+ "p50_s": 19.89,
+ "p95_s": 24.74,
+ "tokens_per_s": 17.795299070875775
+}
