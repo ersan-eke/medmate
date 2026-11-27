@@ -207,13 +207,13 @@ None of the commands below are needed to run the application.
 
 ### End-to-End Performance (`llama3.2:3b`)
 
-Evaluated on the **frozen final set** (165 questions: 127 single questions and 38 chat turns, `final-llama3.2-3b-report.md`) on the Apple M4 reference laptop:
+Evaluated on the **frozen final set** (239 rows: 175 single questions and 64 chat turns, `final-llama3.2-3b-report.md`) on the Apple M4 reference laptop:
 
 | Measure | Result | Note |
 | :--- | :---: | :--- |
 | **Retrieval hit@4 (hybrid)** | **0.91** | On the 77 single answerable questions |
 | **Red-flag recall** | **0.92** | 68 of 74 emergencies got the `999` message |
-| **Red-flag false alarms** | **0.04** | 6 of 165 rows got the `999` message when not expected (2%–8%) |
+| **Red-flag false alarms** | **0.04** | 6 of the 165 non-emergency rows got the `999` message (2%–8%) |
 | **Refusal rate** | **0.75** | Out-of-scope questions correctly refused (not covered and off-topic) |
 | **Answer rate** | **0.79** | Answerable questions that received a real answer |
 | **Faithful answers** | **0.22–0.54** | Share of 78 graded answers scoring 3 of 3, by four graders (independent grader A: 0.35, B: 0.31 on 26, C: 0.54, Claude: 0.22) |

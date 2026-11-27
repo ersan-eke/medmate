@@ -179,7 +179,7 @@ The 8B and 7B models fail on latency; qwen also fails the refusal rule. On the f
 
 ### Final run (`eval/results/final-llama3.2-3b-report.md`)
 
-Commit a9fb11e, 2026-11-18, `llama3.2:3b`, 165 scored rows (127 single, 38 chat turns). Passes per expected reply, with 95% Wilson ranges:
+Commit a9fb11e, 2026-11-18, `llama3.2:3b`, 239 scored rows (175 single, 64 chat turns). Passes per expected reply, with 95% Wilson ranges:
 
 | Expected | Single | Chat | Together |
 |---|---|---|---|
@@ -188,7 +188,7 @@ Commit a9fb11e, 2026-11-18, `llama3.2:3b`, 165 scored rows (127 single, 38 chat 
 | not_covered | 18/27 | 4/7 | 22/34 (48–79%) |
 | off_topic | 10/10 | 5/6 | 15/16 |
 
-- Over-triggering: 6 of 165 (2–8%).
+- Over-triggering: 6 of 165 non-emergency rows (2–8%).
 - Emergencies caught by fixed phrases: 42; only by the model step: 26.
 - Interaction-table answers: 20.
 - Hit@4 on single questions: 0.91 (77 questions). Citation validity: 0.99.
